@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>GastroFlow — Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero-header">
+      <div class="brand-row">
+        <div class="brand-badge">🍽</div>
+        <div>
+          <h1 class="brand-title">GastroFlow</h1>
+          <p class="brand-sub" id="userGreeting">Toshkentning eng sara taomlari</p>
+        </div>
+        <button class="currency-pill" id="currencyToggle" title="Valyutani almashtirish">
+          UZS 🇺🇿
+        </button>
+      </div>
+      <div class="live-strip">
+        <div class="live-chip" id="weatherChip">🌤 Toshkent • ~30–45 daq</div>
+        <div class="live-chip" id="rateChip">💵 1 USD ≈ 12,850 so'm</div>
+      </div>
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="searchInput" placeholder="Taom qidirish (osh, burger, pitsa...)" autocomplete="off" />
+      </div>
+      <div class="view-tabs">
+        <button class="view-tab active" data-view="menu">🍽 Menyu</button>
+        <button class="view-tab" data-view="orders">📦 Buyurtmalar</button>
+      </div>
+    </header>
+    <div id="modeBanner" class="mode-banner hidden"></div>
+    <main id="menuView">
+      <div class="category-bar" id="categoryBar"></div>
+      <div class="delivery-banner" id="deliveryBanner">
+        🚚 120,000 so'mdan oshsa yetkazib berish <b>BEPUL</b>!
+      </div>
+      <section class="products-grid" id="productsGrid"></section>
+    </main>
+    <main id="ordersView" class="hidden">
+      <div id="ordersList" class="orders-list"></div>
+    </main>
+  </div>
+  <div class="cart-bar hidden" id="cartBar">
+    <div class="cart-bar-info">
+      <span class="cart-count-badge" id="cartCountBadge">0</span>
+      <div>
+        <div class="cart-bar-label">Savatdagi jami</div>
+        <div class="cart-bar-total" id="cartBarTotal">0 so'm</div>
+      </div>
+    </div>
+    <button class="btn-primary" id="openCartBtn">Savatni ko'rish →</button>
+  </div>
+  <div class="modal-backdrop hidden" id="checkoutModal">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2>🛒 Savat va Rasmiylashtirish</h2>
+        <button class="icon-close" id="closeModalBtn">✕</button>
+      </div>
+      <div id="modalCartItems" class="modal-cart-items"></div>
+      <div class="price-breakdown" id="priceBreakdown"></div>
+      <form id="checkoutForm" class="checkout-form">
+        <div class="segment-group">
+          <button type="button" class="segment active" data-dlv="delivery">🛵 Yetkazib berish</button>
+          <button type="button" class="segment" data-dlv="pickup">🏃 Olib ketish</button>
+        </div>
+        <label class="field-label">
+          Telefon raqam
+          <input type="tel" id="phoneInput" required placeholder="+998901234567" />
+        </label>
+        <label class="field-label" id="addressFieldWrap">
+          Yetkazib berish manzili
+          <input type="text" id="addressInput" required placeholder="Chilonzor 9, 12-uy" />
+        </label>
+        <label class="field-label">
+          To'lov usuli
+          <select id="paymentSelect">
+            <option value="cash">💵 Naqd pul (kuryerga)</option>
+            <option value="stars">⭐️ Telegram Stars (XTR)</option>
+            <option value="card">💳 Click / Payme</option>
+          </select>
+        </label>
+        <label class="field-label">
+          Izoh (ixtiyoriy)
+          <input type="text" id="notesInput" placeholder="Masalan: eshik qo'ng'irog'ini chaling" />
+        </label>
+        <button type="submit" class="btn-submit" id="submitOrderBtn">✅ Buyurtmani tasdiqlash</button>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast hidden"></div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
